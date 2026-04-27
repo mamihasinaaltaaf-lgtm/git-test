@@ -3,6 +3,11 @@ from datetime import datetime
 from pydantic import BaseModel
 
 
+class HookItem(BaseModel):
+    style: str
+    text: str
+
+
 class ClipResponse(BaseModel):
     id: int
     video_id: int
@@ -22,7 +27,7 @@ class ClipResponse(BaseModel):
 
 
 class ClipContentResponse(BaseModel):
-    hooks: list[str] = []
+    hooks: list[HookItem] = []
     title: str | None = None
     caption: str | None = None
     hashtags: list[str] = []
